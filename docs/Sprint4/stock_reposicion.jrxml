@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="stock_reposicion" language="java" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" whenNoDataType="NoDataSection" isSummaryWithPageHeaderAndFooter="true">
+	<property name="net.sf.jasperreports.export.csv.exclude.origin.band.1" value="pageFooter"/>
+	<property name="net.sf.jasperreports.export.csv.exclude.origin.keep.first.band.2" value="columnHeader"/>
+	<property name="net.sf.jasperreports.export.xlsx.exclude.origin.band.1" value="pageFooter"/>
+	<property name="net.sf.jasperreports.export.xlsx.exclude.origin.keep.first.band.2" value="columnHeader"/>
+	<style name="Cabecera" mode="Opaque" forecolor="#FFFFFF" backcolor="#1B4F72" hTextAlign="Left" vTextAlign="Middle" fontName="DejaVu Sans" fontSize="9" isBold="true">
+		<box leftPadding="4" rightPadding="4"/>
+	</style>
+	<style name="Celda" mode="Opaque" forecolor="#1B2631" backcolor="#FFFFFF" hTextAlign="Left" vTextAlign="Middle" fontName="DejaVu Sans" fontSize="9">
+		<box leftPadding="4" rightPadding="4">
+			<bottomPen lineWidth="0.5" lineColor="#D5D8DC"/>
+		</box>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$V{REPORT_COUNT} % 2 == 0]]></conditionExpression>
+			<style backcolor="#F4F6F7"/>
+		</conditionalStyle>
+	</style>
+	<style name="Estado" mode="Opaque" forecolor="#1B2631" backcolor="#FFFFFF" hTextAlign="Center" vTextAlign="Middle" fontName="DejaVu Sans" fontSize="9" isBold="true">
+		<box leftPadding="2" rightPadding="2">
+			<bottomPen lineWidth="0.5" lineColor="#D5D8DC"/>
+		</box>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$V{ESTADO}.equals("En stock")]]></conditionExpression>
+			<style forecolor="#145A32" backcolor="#D5F5E3"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$V{ESTADO}.equals("Stock bajo")]]></conditionExpression>
+			<style forecolor="#7D6608" backcolor="#FCF3CF"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$V{ESTADO}.equals("Sin stock")]]></conditionExpression>
+			<style forecolor="#922B21" backcolor="#FADBD8"/>
+		</conditionalStyle>
+	</style>
+	<parameter name="TITULO" class="java.lang.String">
+		<defaultValueExpression><![CDATA["Informe de stock y reposición"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="GENERADO_POR" class="java.lang.String">
+		<defaultValueExpression><![CDATA["-"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="FECHA" class="java.util.Date">
+		<defaultValueExpression><![CDATA[new java.util.Date()]]></defaultValueExpression>
+	</parameter>
+	<parameter name="FILTRO" class="java.lang.String">
+		<defaultValueExpression><![CDATA["Todos los productos"]]></defaultValueExpression>
+	</parameter>
+	<field name="codigo" class="java.lang.String"/>
+	<field name="nombre" class="java.lang.String"/>
+	<field name="categoria" class="java.lang.String"/>
+	<field name="ubicacion" class="java.lang.String"/>
+	<field name="stock" class="java.lang.Integer"/>
+	<field name="minimo" class="java.lang.Integer"/>
+	<variable name="ESTADO" class="java.lang.String">
+		<variableExpression><![CDATA[$F{stock} == 0 ? "Sin stock" : ($F{stock} <= $F{minimo} ? "Stock bajo" : "En stock")]]></variableExpression>
+	</variable>
+	<variable name="TOTAL" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{codigo}]]></variableExpression>
+	</variable>
+	<variable name="N_EN_STOCK" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[$V{ESTADO}.equals("En stock") ? 1 : 0]]></variableExpression>
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
+	</variable>
+	<variable name="N_BAJO" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[$V{ESTADO}.equals("Stock bajo") ? 1 : 0]]></variableExpression>
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
+	</variable>
+	<variable name="N_SIN" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[$V{ESTADO}.equals("Sin stock") ? 1 : 0]]></variableExpression>
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
+	</variable>
+	<variable name="TOTAL_UNIDADES" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[$F{stock}]]></variableExpression>
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
+	</variable>
+	<variable name="PRODUCTOS_PAGINA" class="java.lang.Integer" resetType="Page" calculation="Count">
+		<variableExpression><![CDATA[$F{codigo}]]></variableExpression>
+	</variable>
+	<title>
+		<band height="82">
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="0" width="300" height="48" forecolor="#FFFFFF" backcolor="#1B4F72"/>
+				<box leftPadding="12"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="18" isBold="true"/>
+				</textElement>
+				<text><![CDATA[StockScan SGA]]></text>
+			</staticText>
+			<textField>
+				<reportElement mode="Opaque" x="300" y="0" width="502" height="48" forecolor="#FFFFFF" backcolor="#1B4F72"/>
+				<box rightPadding="12"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TITULO}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="56" width="260" height="18" forecolor="#1B2631"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Generado por: " + $P{GENERADO_POR}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="260" y="56" width="200" height="18" forecolor="#1B2631"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Fecha: " + new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm").format($P{FECHA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="460" y="56" width="342" height="18" forecolor="#1B2631"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Filtro: " + $P{FILTRO}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="24">
+			<staticText>
+				<reportElement style="Cabecera" x="0" y="0" width="90" height="24"/>
+				<text><![CDATA[Código]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Cabecera" x="90" y="0" width="270" height="24"/>
+				<text><![CDATA[Producto]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Cabecera" x="360" y="0" width="130" height="24"/>
+				<text><![CDATA[Categoría]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Cabecera" x="490" y="0" width="120" height="24"/>
+				<text><![CDATA[Ubicación]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Cabecera" x="610" y="0" width="60" height="24"/>
+				<textElement textAlignment="Right"/>
+				<text><![CDATA[Stock]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Cabecera" x="670" y="0" width="60" height="24"/>
+				<textElement textAlignment="Right"/>
+				<text><![CDATA[Mínimo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Cabecera" x="730" y="0" width="72" height="24"/>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[Estado]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20">
+			<textField>
+				<reportElement style="Celda" x="0" y="0" width="90" height="20"/>
+				<textFieldExpression><![CDATA[$F{codigo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="Celda" x="90" y="0" width="270" height="20"/>
+				<textFieldExpression><![CDATA[$F{nombre}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="Celda" x="360" y="0" width="130" height="20"/>
+				<textFieldExpression><![CDATA[$F{categoria}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="Celda" x="490" y="0" width="120" height="20"/>
+				<textFieldExpression><![CDATA[$F{ubicacion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="Celda" x="610" y="0" width="60" height="20"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{stock}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="Celda" x="670" y="0" width="60" height="20"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{minimo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="Estado" x="730" y="0" width="72" height="20"/>
+				<textFieldExpression><![CDATA[$V{ESTADO}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="24">
+			<line>
+				<reportElement x="0" y="2" width="802" height="1" forecolor="#1B4F72"/>
+			</line>
+			<staticText>
+				<reportElement x="0" y="6" width="300" height="16" forecolor="#566573"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="8"/>
+				</textElement>
+				<text><![CDATA[StockScan SGA · Informe de stock y reposición]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="310" y="6" width="330" height="16" forecolor="#566573"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Productos en esta página: " + $V{PRODUCTOS_PAGINA}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="652" y="6" width="100" height="16" forecolor="#566573"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER} + " de"]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="756" y="6" width="46" height="16" forecolor="#566573"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[String.valueOf($V{PAGE_NUMBER})]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="140">
+			<staticText>
+				<reportElement x="0" y="6" width="300" height="18" forecolor="#1B4F72"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Resumen]]></text>
+			</staticText>
+			<textField evaluationTime="Report">
+				<reportElement mode="Opaque" x="0" y="30" width="185" height="28" forecolor="#1B2631" backcolor="#EAECEE"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Total productos: " + $V{TOTAL}]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement mode="Opaque" x="195" y="30" width="185" height="28" forecolor="#145A32" backcolor="#D5F5E3"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["En stock: " + $V{N_EN_STOCK}]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement mode="Opaque" x="0" y="64" width="185" height="28" forecolor="#7D6608" backcolor="#FCF3CF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Stock bajo: " + $V{N_BAJO}]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement mode="Opaque" x="195" y="64" width="185" height="28" forecolor="#922B21" backcolor="#FADBD8"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Sin stock: " + $V{N_SIN}]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="0" y="102" width="380" height="20" forecolor="#1B2631"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Unidades totales en el almacén: " + $V{TOTAL_UNIDADES}]]></textFieldExpression>
+			</textField>
+			<pieChart>
+				<chart evaluationTime="Report" isShowLegend="true">
+					<reportElement x="410" y="4" width="392" height="130"/>
+					<chartTitle>
+						<font fontName="DejaVu Sans" size="10" isBold="true"/>
+						<titleExpression><![CDATA["Productos por estado"]]></titleExpression>
+					</chartTitle>
+					<chartLegend>
+						<font fontName="DejaVu Sans" size="9"/>
+					</chartLegend>
+				</chart>
+				<pieDataset>
+					<dataset resetType="Report" incrementType="Report"/>
+					<pieSeries>
+						<keyExpression><![CDATA["En stock"]]></keyExpression>
+						<valueExpression><![CDATA[$V{N_EN_STOCK}]]></valueExpression>
+					</pieSeries>
+					<pieSeries>
+						<keyExpression><![CDATA["Stock bajo"]]></keyExpression>
+						<valueExpression><![CDATA[$V{N_BAJO}]]></valueExpression>
+					</pieSeries>
+					<pieSeries>
+						<keyExpression><![CDATA["Sin stock"]]></keyExpression>
+						<valueExpression><![CDATA[$V{N_SIN}]]></valueExpression>
+					</pieSeries>
+				</pieDataset>
+				<piePlot isShowLabels="true" isCircular="true" labelFormat="{0}: {1} ({2})" legendLabelFormat="{0}">
+					<plot>
+						<seriesColor seriesOrder="0" color="#27AE60"/>
+						<seriesColor seriesOrder="1" color="#F39C12"/>
+						<seriesColor seriesOrder="2" color="#E74C3C"/>
+					</plot>
+					<itemLabel color="#1B2631" backgroundColor="#FFFFFF">
+						<font fontName="DejaVu Sans" size="8"/>
+					</itemLabel>
+				</piePlot>
+			</pieChart>
+		</band>
+	</summary>
+	<noData>
+		<band height="90">
+			<textField>
+				<reportElement mode="Opaque" x="0" y="0" width="802" height="48" forecolor="#FFFFFF" backcolor="#1B4F72"/>
+				<box leftPadding="12"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["StockScan SGA · " + $P{TITULO}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="60" width="802" height="24" forecolor="#1B2631"/>
+				<box leftPadding="4"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="10"/>
+				</textElement>
+				<text><![CDATA[No hay productos que mostrar con el filtro indicado.]]></text>
+			</staticText>
+		</band>
+	</noData>
+</jasperReport>

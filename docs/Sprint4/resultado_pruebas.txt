@@ -1,0 +1,26 @@
+== com.stockscan.view.components.ComponenteExportacionStockScanTest
+OK     ComponenteExportacionStockScanTest.ofreceLosTresFormatosEnOrden (203 ms)
+OK     ComponenteExportacionStockScanTest.cadaClicNotificaUnaSolaVez (142 ms)
+OK     ComponenteExportacionStockScanTest.sigueSiendoUnComponenteStockScan (4 ms)
+OK     ComponenteExportacionStockScanTest.deshabilitadoNoNotificaYBloqueaTodosLosControles (72 ms)
+OK     ComponenteExportacionStockScanTest.exportarConPdfNotificaElCodigoPdf (73 ms)
+OK     ComponenteExportacionStockScanTest.cambiarElFormatoSinPulsarNoNotifica (42 ms)
+OK     ComponenteExportacionStockScanTest.exportarConExcelNotificaElCodigoXlsx (71 ms)
+OK     ComponenteExportacionStockScanTest.elBotonTieneAtajoDeTecladoYDescripcionAccesible (3 ms)
+OK     ComponenteExportacionStockScanTest.contieneEtiquetaSelectorDeFormatoYBoton (2 ms)
+OK     ComponenteExportacionStockScanTest.elOrigenDelEventoEsElComponente (70 ms)
+OK     ComponenteExportacionStockScanTest.elFormatoPorDefectoEsPdf (3 ms)
+OK     ComponenteExportacionStockScanTest.exportarConCsvNotificaElCodigoCsv (72 ms)
+OK     ComponenteExportacionStockScanTest.alVolverAHabilitarSeRecuperaElComportamiento (71 ms)
+Tests run: 13, Failures: 0, Time: 0.851 s
+== com.stockscan.controller.ExportacionControllerTest
+OK     ExportacionControllerTest.unFormatoDesconocidoNoCreaFicheroYGuardaElError (1933 ms)
+OK     ExportacionControllerTest.unaNuevaExportacionCorrectaLimpiaElErrorAnterior (498 ms)
+OK     ExportacionControllerTest.siLaCarpetaNoExisteNoLanzaExcepcionYGuardaElError (363 ms)
+OK     ExportacionControllerTest.unCodigoQueNoEsDeExportacionSeIgnora (122 ms)
+OK     ExportacionControllerTest.elBotonDelComponenteGeneraElFicheroDelFormatoElegido (250 ms)
+OK     ExportacionControllerTest.elCsvDeVariasPaginasTieneUnaSolaCabeceraYNoIncluyePiesDePagina (317 ms)
+OK     ExportacionControllerTest.exportarPdfCreaUnFicheroPdfValido (178 ms)
+OK     ExportacionControllerTest.exportarXlsxCreaUnLibroDeExcelValido (208 ms)
+OK     ExportacionControllerTest.exportarCsvContieneLosDatosDelInforme (99 ms)
+Tests run: 9, Failures: 0, Time: 3.979 s
